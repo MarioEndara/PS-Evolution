@@ -1,3 +1,4 @@
+import '../models/categoria.dart';
 import '../models/producto.dart';
 
 class ReglaStock {
