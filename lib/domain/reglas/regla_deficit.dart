@@ -17,11 +17,23 @@ class ReglaDeficit {
     return (inicio, fin);
   }
 
-  /// Identificador del mes del crédito, ej. "2026-12" (mes del 15 dic al 14 ene).
   static String mesCreditoId(DateTime fecha) {
     final (inicio, _) = rangoMesCredito(fecha);
     return '${inicio.year}-${inicio.month.toString().padLeft(2, '0')}';
   }
+
+  /// Texto visual elegante, ej. "Dic - Ene" o "Nov - Dic".
+  static String mesCreditoTexto(DateTime fecha) {
+    final (inicio, fin) = rangoMesCredito(fecha);
+    const nombres = [
+      'Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun',
+      'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'
+    ];
+    final mesInicio = nombres[inicio.month - 1];
+    final mesFin = nombres[fin.month - 1];
+    return '$mesInicio - $mesFin';
+  }
+  
 
   /// Margen vendido dentro de un rango [inicio, fin).
   static double margenEnRango(List<Venta> ventas, DateTime inicio, DateTime fin) {

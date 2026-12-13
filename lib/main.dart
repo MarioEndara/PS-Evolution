@@ -29,8 +29,41 @@ class MyApp extends StatelessWidget {
         title: 'PS Evolution',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
           useMaterial3: true,
+          brightness: Brightness.dark,
+          scaffoldBackgroundColor: const Color(0xFF0B101E), // Fondo oscuro azulado
+          colorScheme: const ColorScheme.dark(
+            primary: Color(0xFFE5C07B), // Dorado
+            secondary: Color(0xFFE5C07B),
+            surface: Color(0xFF151E32), // Fondo de las tarjetas
+            onPrimary: Colors.black,
+            onSurface: Colors.white,
+          ),
+          appBarTheme: const AppBarTheme(
+            backgroundColor: Color(0xFF0B101E),
+            elevation: 0,
+            centerTitle: false,
+            titleTextStyle: TextStyle(
+              color: Colors.white,
+              fontSize: 22,
+              fontWeight: FontWeight.bold,
+            ),
+            iconTheme: IconThemeData(color: Color(0xFFE5C07B)),
+          ),
+          cardTheme: CardThemeData(
+            color: const Color(0xFF151E32),
+            elevation: 0,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+              side: BorderSide(color: Colors.white.withValues(alpha: 0.05)),
+            ),
+          ),
+          bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+            backgroundColor: Color(0xFF151E32),
+            selectedItemColor: Color(0xFFE5C07B),
+            unselectedItemColor: Colors.white54,
+            type: BottomNavigationBarType.fixed,
+          ),
         ),
         routerConfig: appRouter,
       ),
