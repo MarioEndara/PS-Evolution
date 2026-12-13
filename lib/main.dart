@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'presentation/providers/inventario_provider.dart';
 import 'presentation/providers/credito_provider.dart';
+import 'presentation/providers/venta_provider.dart';
+import 'presentation/providers/cierre_mensual_provider.dart';
 import 'router.dart';
 import 'services/hive_service.dart';
 
@@ -20,6 +22,8 @@ class MyApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (_) => InventarioProvider()..cargar()),
         ChangeNotifierProvider(create: (_) => CreditoProvider()..cargar()),
+        ChangeNotifierProvider(create: (_) => VentaProvider()..cargar()),
+        ChangeNotifierProvider(create: (_) => CierreMensualProvider()..cargar()),
       ],
       child: MaterialApp.router(
         title: 'PS Evolution',
