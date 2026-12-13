@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'presentation/providers/inventario_provider.dart';
 import 'presentation/providers/credito_provider.dart';
-import 'presentation/screens/home_screen.dart';
+import 'router.dart';
 import 'services/hive_service.dart';
 
 void main() async {
@@ -21,14 +21,14 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => InventarioProvider()..cargar()),
         ChangeNotifierProvider(create: (_) => CreditoProvider()..cargar()),
       ],
-      child: MaterialApp(
+      child: MaterialApp.router(
         title: 'PS Evolution',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
           useMaterial3: true,
         ),
-        home: const HomeScreen(),
+        routerConfig: appRouter,
       ),
     );
   }
