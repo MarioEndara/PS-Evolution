@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../domain/models/categoria.dart';
 import '../../domain/models/plataforma.dart';
 import '../../domain/models/producto.dart';
+import 'package:go_router/go_router.dart';
 
 class ProductoCard extends StatelessWidget {
   final Producto producto;
@@ -15,7 +16,7 @@ class ProductoCard extends StatelessWidget {
 
     return Card(
       child: InkWell(
-        onTap: onTap,
+        onTap: onTap ?? () => context.push('/inventario/${producto.id}'),
         borderRadius: BorderRadius.circular(16),
         child: Padding(
           padding: const EdgeInsets.all(14),
