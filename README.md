@@ -98,6 +98,16 @@ API externa · Cámara · Hive
 - **API externa:** CheapShark API (`https://www.cheapshark.com/api/1.0`), gratuita y sin API key, para consultar datos de juegos por nombre. Se eligió tras descartar RAWG por requerir registro.
 - **Tabla local de precios de referencia** para consolas y accesorios (ninguna API pública los cubre de forma fiable).
 
+## Capturas
+
+| Dashboard | Escanear | Inventario |
+|---|---|---|
+| ![Dashboard](docs/capturas/dashboard.jpg) | ![Escanear](docs/capturas/escanear.jpg) | ![Inventario](docs/capturas/inventario.jpg) |
+
+| Detalle | Ajustes | Gráfico dona |
+|---|---|---|
+| ![Detalle](docs/capturas/detalle.jpg) | ![Ajustes](docs/capturas/ajustes.jpg) | ![Dona](docs/capturas/dona.jpg) |
+
 ## Instalación y ejecución
 
 ### Requisitos
