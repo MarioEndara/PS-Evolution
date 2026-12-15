@@ -44,6 +44,11 @@ class InventarioProvider extends ChangeNotifier {
     _productos = _repo.obtenerTodos();
     notifyListeners();
   }
+    Future<void> eliminarConVentas(String id) async {
+    await _repo.eliminarProductoYVentas(id);
+    _productos = _repo.obtenerTodos();
+    notifyListeners();
+  }
 
   List<Producto> porPlataforma(String plataforma) {
     return _productos

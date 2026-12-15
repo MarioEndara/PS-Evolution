@@ -67,6 +67,11 @@ class DetalleProductoScreen extends StatelessWidget {
             tooltip: 'Editar producto',
             onPressed: () => _editarProducto(context, prod),
           ),
+          IconButton(
+            icon: const Icon(Icons.delete, color: Colors.red),
+            tooltip: 'Eliminar producto',
+            onPressed: () => _eliminarProducto(context, prod),
+          ),
         ],
       ),
       body: ListView(
@@ -327,5 +332,40 @@ class DetalleProductoScreen extends StatelessWidget {
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('Producto actualizado')),
     );
+  }
+
+  Future<void> _eliminarProducto(BuildContext context, Producto prod) async {
+    final confirmar = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Eliminar producto'),
+        content: Text(
+            '¿Eliminar "${prod.nombre}" y todas sus ventas asociadas? Esta acción no se puede deshacer.'),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('Cancelar')),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: Colors.red),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Eliminar'),
+          ),
+        ],
+      ),
+    );
+    if (confirmar != true) return;
+
+    final inv = context.read<InventarioProvider>();
+    final ventas = context.read<VentaProvider>();
+    await inv.eliminarConVentas(prod.id);
+    ventas.cargar();
+
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+          content: Text(
+              'Producto y ventas eliminadas. Sistema financiero recalculado.')),
+    );
+    context.pop();
   }
 }

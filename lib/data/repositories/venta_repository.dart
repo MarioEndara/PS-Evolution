@@ -16,6 +16,18 @@ class VentaRepository {
   Future<void> eliminar(String id) async {
     await HiveService.ventas.delete(id);
   }
+    Future<void> eliminarPorProducto(String productoId) async {
+    final keysToDelete = <dynamic>[];
+    HiveService.ventas.toMap().forEach((key, value) {
+      final venta = Venta.fromMap(value);
+      if (venta.productoId == productoId) {
+        keysToDelete.add(key);
+      }
+    });
+    for (final k in keysToDelete) {
+      await HiveService.ventas.delete(k);
+    }
+  }
 
   List<Venta> delDia(DateTime dia) {
     return obtenerTodas().where((v) {
