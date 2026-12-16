@@ -108,6 +108,12 @@ API externa · Cámara · Hive
 |---|---|---|
 | ![Detalle](docs/capturas/detalle.jpg) | ![Ajustes](docs/capturas/ajustes.jpg) | ![Dona](docs/capturas/dona.jpg) |
 
+## Video de demostración
+
+[Ver video de demostración de PS Evolution (3-5 min)]
+https://youtu.be/b3HdBmRyrmw
+> El video muestra: problema, demo en dispositivo real, integración de cámara y API, innovación (reglas financieras), manejo de error de permiso y contribución individual.
+> 
 ## Instalación y ejecución
 
 ### Requisitos
